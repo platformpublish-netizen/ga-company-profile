@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>General Aromatics — Company Profile</title>
+<meta name="claude:search" content="An animated company profile presentation for General Aromatics and Gamma Flavors &amp; Fragrances. The viewer pages through 18 widescreen slides with arrow keys, swipes or dots. Ivory and navy slides set in a soft serif, with animated scent-diffusion rings, an essential oils harvest calendar and product photography. Also known as a company deck, corporate brochure or pitch deck.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:"Fraunces";src:url("fonts/Fraunces-Display.ttf") format("truetype");font-weight:400 700;font-style:normal}
+@font-face{font-family:"Fraunces";src:url("fonts/Fraunces-DisplayItalic.ttf") format("truetype");font-weight:400 700;font-style:italic}
+@font-face{font-family:"Manrope";src:url("fonts/Manrope-Regular.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"Manrope";src:url("fonts/Manrope-Medium.ttf") format("truetype");font-weight:500 800}
+@font-face{font-family:"Plex Mono";src:url("fonts/IBMPlexMono-Regular.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"Plex Mono";src:url("fonts/IBMPlexMono-Medium.ttf") format("truetype");font-weight:500}
+
+:root{
+  --ivory:#F5F1E8; --paper:#FBF9F4; --stone:#E6DFD1; --stone2:#D9D0BE;
+  --ink:#0B1D45; --navy:#063885; --ink2:#3A4560; --mute:#7D8496;
+  --amber:#B9873F; --amber2:#E2C597;
+  --serif:"Fraunces",serif; --sans:"Manrope",sans-serif; --mono:"Plex Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#1a1d24}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+
+/* ---------- slide frame ---------- */
+.slide{width:1920px;height:1080px;position:relative;overflow:hidden;background:var(--ivory)}
+.slide.dark{background:var(--ink);color:var(--paper)}
+.slide.paper{background:var(--paper)}
+.hdr{position:absolute;left:120px;right:120px;top:72px;display:flex;align-items:center;gap:22px;font:500 17px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mute);z-index:5}
+.hdr .code{color:var(--amber)}
+.hdr .rule{flex:1;height:1px;background:currentColor;opacity:.35}
+.ftr{position:absolute;left:120px;right:120px;bottom:56px;display:flex;align-items:center;gap:22px;font:400 15px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);z-index:5}
+.ftr .marks{display:flex;align-items:center;gap:16px}
+.ftr .marks img{height:48px;width:auto}
+.ftr .sep{width:1px;height:26px;background:currentColor;opacity:.4}
+.ftr .fill{flex:1}
+.dark .hdr,.dark .ftr{color:rgba(245,241,232,.62)}
+.dark .ftr .marks img{opacity:.92}
+
+/* ---------- type ---------- */
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;text-wrap:balance;font-variation-settings:"SOFT" 50,"WONK" 0}
+[style*="var(--serif)"],.lat,.nm,.sub,.foot,.big,.no{font-variation-settings:"SOFT" 50,"WONK" 0}
+h2{font-size:96px;line-height:1.05}
+h2 em,h1 em{font-style:italic;color:var(--navy)}
+.dark h2 em,.dark h1 em{color:var(--amber2)}
+.eyebrow{font:500 18px/1.2 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+.lede{font:400 30px/1.45 var(--sans);color:var(--ink2);text-wrap:pretty}
+.body{font:400 25px/1.5 var(--sans);color:var(--ink2);text-wrap:pretty}
+.dark .lede,.dark .body{color:rgba(245,241,232,.82)}
+.label{font:500 16px/1.2 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.list{list-style:none}
+.list li{font:500 25px/1.3 var(--sans);color:var(--ink);padding:17px 0;border-top:1px solid rgba(11,29,69,.14);display:flex;gap:22px;align-items:baseline}
+.list li:last-child{border-bottom:1px solid rgba(11,29,69,.14)}
+.list li .n{font:400 16px/1 var(--mono);color:var(--amber);letter-spacing:.1em;min-width:34px}
+.dark .list li{color:var(--paper);border-color:rgba(245,241,232,.2)}
+.ph{position:absolute;overflow:hidden;background:var(--stone)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cap{position:absolute;font:400 14px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.drop{display:inline-block}
+.abs{position:absolute}
+
+/* ---------- motion (screen version only) ---------- */
+.anim .slide.on .rise{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.anim .slide.on .fade{animation:fade 1.2s ease both}
+.anim .slide.on .ring{animation:ring 6s ease-out infinite}
+.anim .slide.on .grow{animation:grow 1.1s cubic-bezier(.3,.7,.2,1) both}
+.anim .slide.on .reveal{animation:reveal 1.3s cubic-bezier(.6,0,.2,1) both}
+.anim .slide.on .fall{animation:fall 3.2s cubic-bezier(.5,0,.6,1) infinite}
+.anim .slide.on .float{animation:float 5s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes ring{0%{transform:scale(.55);opacity:0}15%{opacity:.9}100%{transform:scale(1.25);opacity:0}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes reveal{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fall{0%{transform:translateY(-40px);opacity:0}20%{opacity:1}70%{transform:translateY(60px);opacity:1}100%{transform:translateY(70px);opacity:0}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.d1{animation-delay:.12s!important}.d2{animation-delay:.24s!important}.d3{animation-delay:.36s!important}.d4{animation-delay:.48s!important}.d5{animation-delay:.6s!important}.d6{animation-delay:.72s!important}.d7{animation-delay:.84s!important}.d8{animation-delay:.96s!important}
+
+/* ---------- 01 cover ---------- */
+.s-cover .rings{position:absolute;left:1000px;top:-120px;width:1320px;height:1320px}
+.s-cover .logos{position:absolute;left:120px;top:110px;display:flex;align-items:center;gap:44px}
+.s-cover .logos img.g{height:112px}.s-cover .logos img.ga{height:118px}
+.s-cover .logos .sep{width:1px;height:96px;background:rgba(11,29,69,.3)}
+.s-cover h1{position:absolute;left:112px;top:420px;font-size:200px;line-height:.98;letter-spacing:-.02em}
+.s-cover .sub{position:absolute;left:120px;top:880px;font:italic 400 40px/1.2 var(--serif);color:var(--ink2)}
+.s-cover .est{position:absolute;left:120px;top:362px}
+.s-cover .journey{position:absolute;right:120px;bottom:72px;display:flex;gap:34px;font:500 15px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.s-cover .journey span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-right:12px;vertical-align:2px}
+
+/* ---------- 02 overview ---------- */
+.s-over .photo{left:960px;top:0;width:960px;height:1080px}
+.s-over .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,29,69,.25),rgba(11,29,69,0) 40%)}
+.s-over .big{position:absolute;left:120px;top:190px;font:400 300px/.8 var(--serif);color:var(--navy);letter-spacing:-.04em}
+.s-over .big small{display:block;font:500 18px/1 var(--mono);letter-spacing:.2em;color:var(--amber);margin-top:22px;text-transform:uppercase}
+.s-over .txt{position:absolute;left:120px;top:560px;width:720px}
+.s-over .txt h2{font-size:60px;margin-bottom:30px}
+.s-over .stamp{position:absolute;left:1020px;bottom:60px;font:500 15px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#fff;z-index:3}
+
+/* ---------- 03 areas ---------- */
+.s-areas h2{position:absolute;left:120px;top:150px;width:1500px}
+.s-areas .lede{position:absolute;left:120px;top:395px;width:1100px}
+.s-areas .cards{position:absolute;left:120px;right:120px;top:560px;height:380px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(11,29,69,.22)}
+.s-areas .card{padding:34px 36px 0 0;position:relative;border-right:1px solid rgba(11,29,69,.12);margin-right:36px}
+.s-areas .card:last-child{border-right:0;margin-right:0}
+.s-areas .card .no{font:400 120px/1 var(--serif);color:var(--stone2)}
+.s-areas .card h3{font-size:42px;line-height:1.08;margin-top:24px}
+.s-areas .card p{margin-top:16px;font:400 16px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--amber)}
+.s-areas .line{position:absolute;left:0;top:-1px;height:2px;background:var(--navy);width:100%;transform-origin:left}
+
+/* ---------- 04 milva ---------- */
+.s-milva{background:var(--paper)}
+.s-milva .ftr > span:not(.fill){color:rgba(52,40,22,.72)}
+.s-milva .niche{position:absolute;left:1000px;right:0;top:0;bottom:0;background:linear-gradient(180deg,#EFE9DD,#E4DCCB)}
+.s-milva .niche::after{content:"";position:absolute;left:0;right:0;top:690px;bottom:0;background:linear-gradient(180deg,#D9CFBB,#E2D9C6)}
+.s-milva .logo{position:absolute;left:120px;top:150px;height:120px}
+.s-milva h2{position:absolute;left:120px;top:310px;width:800px;font-size:84px}
+.s-milva .body{position:absolute;left:120px;top:530px;width:760px}
+.s-milva .cats{position:absolute;left:120px;top:850px;display:flex;gap:46px}
+.s-milva .cats div{font:500 16px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+.s-milva .cats div b{display:block;font:400 15px/1 var(--mono);color:var(--amber);margin-bottom:10px}
+.s-milva .catlabel{position:absolute;left:120px;top:808px}
+.s-milva .shelf{position:absolute;left:1000px;right:0;bottom:376px;display:flex;align-items:flex-end;justify-content:center;gap:10px}
+.s-milva .shelf figure{position:relative;display:flex;flex-direction:column;align-items:center}
+.s-milva .shelf img{display:block;position:relative;z-index:1}
+.s-milva .shelf figure::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-14px;height:34px;background:radial-gradient(closest-side,rgba(60,45,20,.30),rgba(60,45,20,0));z-index:0}
+.s-milva .shelf figcaption{display:none;position:absolute;top:calc(100% + 64px);white-space:nowrap;font:500 14px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink2)}
+.s-milva .plinth{display:none}
+
+/* ---------- 05 private label ---------- */
+.s-pl .hero{left:1000px;top:0;width:920px;height:560px}
+.s-pl h2{position:absolute;left:120px;top:180px;width:820px;font-size:86px}
+.s-pl .body{position:absolute;left:120px;top:430px;width:760px}
+.s-pl .flow{position:absolute;left:1080px;right:120px;top:640px}
+.s-pl .flow .rail{position:absolute;left:11px;top:14px;bottom:14px;width:1px;background:rgba(11,29,69,.25)}
+.s-pl .flow .rail i{position:absolute;inset:0;background:var(--navy);transform-origin:top}
+.s-pl .step{position:relative;padding-left:56px;height:66px;display:flex;align-items:center;font:500 26px/1.2 var(--sans)}
+.s-pl .step::before{content:"";position:absolute;left:4px;top:50%;width:15px;height:15px;margin-top:-8px;border-radius:50%;background:var(--ivory);border:2px solid var(--navy)}
+.s-pl .step:last-child::before{background:var(--navy)}
+.s-pl .step span{font:400 15px/1 var(--mono);color:var(--amber);letter-spacing:.14em;margin-left:auto}
+.s-pl .solabel{position:absolute;left:1080px;top:604px}
+.s-pl .thumbs{position:absolute;left:120px;top:720px;display:flex;gap:14px}
+.s-pl .thumbs .ph{position:relative;width:250px;height:230px}
+/* ---------- 06 hotel ---------- */
+.s-hotel .img{left:0;top:0;width:1060px;height:1080px}
+.s-hotel .txt{position:absolute;left:1160px;top:150px;width:640px}
+.s-hotel .txt h2{font-size:74px;margin:18px 0 26px}
+.s-hotel .range{position:absolute;left:1160px;top:630px;width:640px}
+.s-hotel .range .list li{padding:11px 0;font-size:23px}
+
+/* ---------- 07 partners ---------- */
+.s-partners h2{position:absolute;left:120px;top:160px;width:900px}
+.s-partners .lede{position:absolute;left:1100px;top:190px;width:700px;font-size:26px}
+.s-partners .wall{position:absolute;left:120px;right:120px;top:440px;height:480px;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:200px 280px;border-top:1px solid rgba(11,29,69,.18);border-left:1px solid rgba(11,29,69,.18)}
+.s-partners .cell{border-right:1px solid rgba(11,29,69,.18);border-bottom:1px solid rgba(11,29,69,.18);display:flex;align-items:center;justify-content:center;position:relative}
+.s-partners .cell.w2{grid-column:span 2}.s-partners .cell.w3{grid-column:span 3}
+.s-partners .cell img{max-width:62%;max-height:52%;opacity:.88}
+.s-partners .cell .tag{position:absolute;left:22px;top:20px;font:400 13px/1 var(--mono);letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
+
+/* ---------- 08 export ---------- */
+.s-export .txt{position:absolute;left:120px;top:160px;width:780px}
+.s-export .txt h2{font-size:84px;margin-bottom:40px}
+.s-export .txt .body+.body{margin-top:22px}
+.s-export .docs{position:absolute;left:1020px;top:150px;width:780px}
+.s-export .doc{display:flex;align-items:center;gap:24px;padding:19px 26px;background:var(--paper);border:1px solid rgba(11,29,69,.1);margin-bottom:10px;border-radius:3px;font:500 23px/1.25 var(--sans)}
+.s-export .doc .k{font:500 15px/1 var(--mono);letter-spacing:.12em;color:#fff;background:var(--navy);border-radius:2px;padding:9px 0;width:84px;text-align:center;flex:none}
+.s-export .doc .k.alt{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+.s-export .strip{position:absolute;left:120px;top:770px;display:flex;gap:14px}
+.s-export .strip .ph{position:relative;width:190px;height:190px}
+
+/* ---------- 09 oils gallery ---------- */
+.s-oils h2{position:absolute;left:120px;top:150px}
+.s-oils .lede{position:absolute;left:1130px;top:170px;width:670px;font-size:24px}
+.s-oils .grid{position:absolute;left:120px;right:120px;top:320px;display:grid;grid-template-columns:repeat(4,1fr);gap:34px 30px}
+.s-oils .oil .ph{position:relative;height:178px;border-radius:2px}
+.s-oils .oil h3{font-size:28px;line-height:1.1;margin-top:14px}
+.s-oils .oil .lat{font:italic 400 20px/1.2 var(--serif);color:var(--ink2);margin-top:6px}
+.s-oils .oil .mo{font:500 14px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-top:12px}
+.s-oils .oil .ph::after{content:attr(data-n);position:absolute;left:14px;top:12px;font:500 13px/1 var(--mono);color:#fff;letter-spacing:.14em;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+
+/* ---------- 10 calendar ---------- */
+.s-cal h2{position:absolute;left:120px;top:150px;width:800px}
+.s-cal .lede{position:absolute;left:1100px;top:180px;width:700px;font-size:24px}
+.s-cal .cal{position:absolute;left:120px;right:120px;top:380px}
+.s-cal .row{display:grid;grid-template-columns:420px 1fr;align-items:center;height:68px;border-top:1px solid rgba(245,241,232,.14)}
+.s-cal .row:last-child{border-bottom:1px solid rgba(245,241,232,.14)}
+.s-cal .row .nm{font:400 27px/1.1 var(--serif);color:var(--paper)}
+.s-cal .row .nm i{display:block;font:italic 400 16px/1.2 var(--serif);color:rgba(245,241,232,.55);margin-top:4px}
+.s-cal .track{position:relative;height:100%;display:grid;grid-template-columns:repeat(12,1fr)}
+.s-cal .track b{border-left:1px dashed rgba(245,241,232,.12)}
+.s-cal .bar{position:absolute;top:50%;height:14px;margin-top:-7px;border-radius:8px;background:linear-gradient(90deg,var(--amber),var(--amber2));transform-origin:left}
+.s-cal .bar::before{content:"";position:absolute;left:-4px;top:-4px;width:22px;height:22px;border-radius:50%;background:var(--amber2);box-shadow:0 0 0 6px rgba(226,197,151,.15)}
+.s-cal .months{display:grid;grid-template-columns:420px repeat(12,1fr);font:500 15px/1 var(--mono);letter-spacing:.14em;color:rgba(245,241,232,.55);padding-bottom:16px}
+.s-cal .months span{padding-left:8px}
+
+/* ---------- 11 clients ---------- */
+.s-clients h2{position:absolute;left:120px;top:160px;width:900px}
+.s-clients .lede{position:absolute;left:120px;top:400px;width:680px;font-size:26px}
+.s-clients .logos{position:absolute;left:900px;right:120px;top:170px;height:760px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.s-clients .logos .c{background:var(--paper);border:1px solid rgba(11,29,69,.1);display:flex;align-items:center;justify-content:center;position:relative}
+.s-clients .logos img{max-width:84%;max-height:64%}
+.s-clients .logos .tag{position:absolute;left:24px;bottom:22px;font:400 13px/1 var(--mono);letter-spacing:.16em;color:var(--mute);text-transform:uppercase}
+
+/* ---------- 12 gamma ---------- */
+.s-gamma .mark{position:absolute;left:120px;top:260px;width:620px}
+.s-gamma .rings{position:absolute;left:-260px;top:-80px;width:1240px;height:1240px}
+.s-gamma .txt{position:absolute;left:960px;top:170px;width:840px}
+.s-gamma .txt h2{font-size:92px;margin:22px 0 34px}
+.s-gamma .div2{position:absolute;left:960px;top:720px;width:840px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.s-gamma .div2 div{border-top:1px solid rgba(245,241,232,.3);padding-top:22px}
+.s-gamma .div2 h3{font-size:52px;color:var(--paper)}
+.s-gamma .div2 p{font:500 15px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--amber2);margin-top:10px}
+.s-gamma .foot{position:absolute;left:960px;top:900px;width:840px;font:italic 400 28px/1.3 var(--serif);color:rgba(245,241,232,.8)}
+
+/* ---------- 13/14 divisions ---------- */
+.s-div .img{top:0;width:900px;height:1080px}
+.s-div.left .img{left:0}.s-div.right .img{right:0}
+.s-div .txt{position:absolute;top:150px;width:760px}
+.s-div.left .txt{left:1020px}.s-div.right .txt{left:120px}
+.s-div .txt h2{font-size:86px;margin:20px 0 28px}
+.s-div .txt .body+.body{margin-top:18px}
+.s-div .apps{position:absolute;width:760px;top:710px}
+.s-div.left .apps{left:1020px}.s-div.right .apps{left:120px}
+.s-div .apps .grid{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;margin-top:18px}
+.s-div .apps .list li{font-size:21px;padding:12px 0}
+
+/* ---------- 15 R&D ---------- */
+.s-rd h2{position:absolute;left:120px;top:150px;width:900px;font-size:74px}
+.s-rd .lede{position:absolute;left:120px;top:350px;width:760px;font-size:27px}
+.s-rd .cols{position:absolute;left:120px;top:590px;width:760px;display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.s-rd .cols h3{font-size:36px;margin-bottom:12px}
+.s-rd .cols .list li{font-size:21px;padding:13px 0}
+.s-rd .mosaic{position:absolute;left:1060px;right:120px;top:150px;bottom:130px;display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
+.s-rd .mosaic .ph{position:relative}
+.s-rd .mosaic .tall{grid-row:span 2}
+
+/* ---------- 16 manufacturing ---------- */
+.s-mf h2{position:absolute;left:120px;top:150px;width:900px}
+.s-mf .lede{position:absolute;left:1100px;top:180px;width:700px;font-size:27px}
+.s-mf .film{position:absolute;left:120px;right:120px;top:420px;height:510px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.s-mf .film .ph{position:relative}
+.s-mf .film .ph span{position:absolute;left:16px;bottom:14px;font:500 13px/1 var(--mono);color:#fff;letter-spacing:.16em;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+
+/* ---------- 17 certifications ---------- */
+.s-cert h2{position:absolute;left:120px;top:150px;width:900px}
+.s-cert .lede{position:absolute;left:120px;top:400px;width:700px;font-size:27px}
+.s-cert .seals{position:absolute;left:120px;right:120px;top:540px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.s-cert .seal{background:var(--paper);border:1px solid rgba(11,29,69,.1);height:390px;padding:36px 38px;position:relative}
+.s-cert .seal .badge{height:130px;display:flex;align-items:center}
+.s-cert .seal .badge img{max-height:130px;max-width:100%}
+.s-cert .seal h3{font-size:32px;line-height:1.12;margin-top:30px}
+.s-cert .seal p{font:400 19px/1.45 var(--sans);color:var(--ink2);margin-top:14px;text-wrap:pretty}
+.s-cert .seal .no{position:absolute;right:30px;top:28px;font:400 15px/1 var(--mono);color:var(--amber);letter-spacing:.14em}
+
+/* ---------- 18 thanks ---------- */
+.s-end .rings{position:absolute;left:1120px;top:-140px;width:1360px;height:1360px}
+.s-end h2{position:absolute;left:120px;top:170px;font-size:190px;line-height:.98}
+.s-end .info{position:absolute;left:120px;top:600px;display:grid;grid-template-columns:560px 420px 420px;gap:40px}
+.s-end .info div{border-top:1px solid rgba(245,241,232,.3);padding-top:22px}
+.s-end .info p{font:400 26px/1.45 var(--sans);color:var(--paper);margin-top:14px}
+.s-end .logos{position:absolute;left:120px;top:900px;display:flex;gap:40px;align-items:center}
+.s-end .logos img{}
+
+/* ---------- viewer (screen) ---------- */
+.viewer{position:fixed;inset:0;overflow:hidden}
+.viewer .stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center}
+.viewer .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+.viewer .slide.on{opacity:1;visibility:visible}
+.nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:20;align-items:center}
+.nav button{all:unset;cursor:pointer;width:8px;height:8px;border-radius:50%;background:rgba(125,132,150,.5);transition:.3s}
+.nav button.on{background:#E2C597;width:26px;border-radius:5px}
+.arrow{all:unset;position:fixed;top:50%;z-index:20;cursor:pointer;color:rgba(125,132,150,.8);font:300 40px/1 var(--sans);padding:20px;transform:translateY(-50%)}
+.oil{cursor:default}
+.anim .oil .ph img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.anim .oil:hover .ph img{transform:scale(1.07)}
+.anim .s-cal .row{transition:background .3s}
+.anim .s-cal .row:hover{background:rgba(226,197,151,.07)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ---------- print ---------- */
+.print .slide{page-break-after:always;break-after:page}
+@page{size:1920px 1080px;margin:0}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- 01 COVER -->
+<section class="slide s-cover paper" data-title="Cover">
+  <svg class="rings" viewBox="-660 -660 1320 1320" aria-hidden="true">
+    <g fill="none" stroke="#063885" stroke-width="1.2">
+      <circle r="640" opacity=".08"/><circle r="540" opacity=".11"/><circle r="440" opacity=".14"/><circle r="340" opacity=".18"/><circle r="240" opacity=".24"/><circle r="150" opacity=".32"/>
+      <circle class="ring" r="420" style="transform-box:fill-box;transform-origin:center" opacity=".5"/>
+      <circle class="ring d6" r="420" style="transform-box:fill-box;transform-origin:center;animation-delay:2s" opacity=".5"/>
+      <circle class="ring" r="420" style="transform-box:fill-box;transform-origin:center;animation-delay:4s" opacity=".5"/>
+    </g>
+    <path class="float" d="M0,-58 C0,-58 40,-6 40,22 A40,40 0 0 1 -40,22 C-40,-6 0,-58 0,-58Z" fill="#B9873F"/>
+    <path d="M-18,24 a18,18 0 0 0 14,16" stroke="#F5F1E8" stroke-width="3" fill="none" opacity=".7"/>
+  </svg>
+  <div class="logos rise"><img class="g" src="a/lg-gamma.svg" alt="Gamma Flavors &amp; Fragrances"><span class="sep"></span><img class="ga" src="a/lg-ga.svg" alt="General Aromatics"></div>
+  <div class="est eyebrow rise d2">Est. 1995 &nbsp;·&nbsp; 6th of October City, Egypt</div>
+  <h1 class="rise d3">Company<br><em>Profile</em></h1>
+  <div class="sub rise d5">From Raw Materials to Finished Products</div>
+  <div class="journey fade d7"><span>Field</span><span>Laboratory</span><span>Production</span><span>Market</span></div>
+</section>
+
+<!-- 02 OVERVIEW -->
+<section class="slide s-over" data-title="Company Overview">
+  <div class="hdr"><span class="code">02</span><span>Company Overview</span><span class="rule" style="max-width:520px"></span></div>
+  <div class="big rise">1995<small>Manufacturing &amp; supplying since</small></div>
+  <div class="txt">
+    <h2 class="rise d2">General Aromatics Egypt</h2>
+    <p class="body rise d3">Since 1995, General Aromatics has been engaged in manufacturing and supplying products across the personal care and aromatic ingredients sectors. With a diverse business portfolio, the company serves different market needs through consumer products, private label manufacturing, hotel amenities, and the supply and export of Egyptian essential oils.</p>
+  </div>
+  <div class="ph photo reveal"><img src="a/building-aerial.jpg" alt="" style="object-position:22% 50%"></div>
+  <div class="stamp fade d5">Our facility &nbsp;·&nbsp; 6th of October City, Giza</div>
+  <div class="ftr" style="right:1000px"><div class="marks"><img src="a/lg-ga.svg"><span class="sep"></span><img src="a/lg-gamma.svg"></div><span class="fill"></span><span class="pg"></span></div>
+</section>
+
+<!-- 03 BUSINESS AREAS -->
+<section class="slide s-areas" data-title="Our Main Business Areas">
+  <div class="hdr"><span class="code">03</span><span>Our Main Business Areas</span><span class="rule"></span></div>
+  <h2 class="rise">One company, <em>four ways</em><br>to serve the market.</h2>
+  <p class="lede rise d2">A diverse business portfolio that covers consumer products, private label manufacturing, hotel amenities and Egyptian essential oils.</p>
+  <div class="cards">
+    <i class="line grow d2"></i>
+    <div class="card rise d2"><div class="no">01</div><h3>Consumer Brand — Milva</h3><p>Everyday personal care</p></div>
+    <div class="card rise d3"><div class="no">02</div><h3>Private Label &amp; Contract Manufacturing</h3><p>Your brand, our production</p></div>
+    <div class="card rise d4"><div class="no">03</div><h3>Hotel Amenities</h3><p>For hospitality</p></div>
+    <div class="card rise d5"><div class="no">04</div><h3>Egyptian Essential Oils Export</h3><p>For international customers</p></div>
+  </div>
+  <div class="ftr"><div class="marks"><img src="a/lg-ga.svg"><span class="sep"></span><img src="a/lg-gamma.svg"></div><span class="fill"></span><span>General Aromatics — Company Profile</span><span class="pg"></span></div>
+</section>
+
+<!-- 04 MILVA -->
+<section class="slide s-milva" data-title="Milva">
+  <div class="hdr" style="right:1000px"><span class="code">04</span><span>01 — Consumer Brand</span><span class="rule"></span></div>
+  <img class="logo rise" src="a/lg-milva.svg" alt="Milva">
+  <h2 class="rise d2">Everyday Care, <em>Made with Care.</em></h2>
+  <p class="body rise d3">Milva is our consumer brand, bringing together personal care products designed for everyday use. Manufactured by General Aromatics, Milva represents our commitment to product quality, practical solutions, and appealing presentation.</p>
+  <div class="label catlabel rise d4">Product Categories</div>
+  <div class="cats rise d5"><div><b>01</b>Shower Gel</div><div><b>02</b>Air Freshener</div><div><b>03</b>Hand Wash</div><div><b>04</b>Fabric Softener</div></div>
+  <div class="ph reveal" style="left:1000px;right:0;top:0;bottom:0"><img src="a/mv-lineup.jpg" alt="Milva products" style="object-position:50% 62%"></div>
+  <div class="ftr"><div class="marks"><img src="a/lg-ga.svg"><span class="sep"></span><img src="a/lg-gamma.svg"></div><span class="fill"></span><span>General Aromatics — Company Profile</span><span class="pg"></span></div>
+</section>
+
+<!-- 05 PRIVATE LABEL -->
+<section class="slide s-pl" data-title="Private Label & Contract Manufacturing">
+  <div class="ph hero reveal"><img src="a/fac-tbtc.jpg" alt="" style="object-position:52% 50%"></div>
+  <div class="hdr" style="right:1000px"><span class="code">05</span><span>02 — Private Label</span><span class="rule"></span></div>
+  <div class="eyebrow rise abs" style="left:120px;top:140px">Private Label &amp; Contract Manufacturing</div><h2 class="rise d2">From Concept to <em>Finished Product</em></h2>
+  <div class="body rise d3"><p>General Aromatics provides contract manufacturing and private label solutions for businesses looking to develop and market products under their own brands.</p><p style="margin-top:20px">We work according to customer requirements to deliver suitable product and packaging solutions.</p></div>
+  <div class="thumbs">
+    <div class="ph rise d4"><img src="a/pl-worker.jpg"></div>
+    <div class="ph rise d5"><img src="a/pl-filling.jpg"></div>
+    <div class="ph rise d6"><img src="a/pl-filling-line.jpg"></div>
+  </div>
+  <div class="label solabel rise d3">Our Solutions</div>
+  <div class="flow">
+    <div class="rail"><i class="grow d3" style="transform-origin:top;animation-name:growY"></i></div>
+    <div class="step rise d3">Private Label Manufacturing<span>01</span></div>
+    <div class="step rise d4">Product Customization<span>02</span></div>
+    <div class="step rise d5">Packaging Options<span>03</span></div>
+    <div class="step rise d6">Brand-Specific Product Development<span>04</span></div>
+    <div class="step rise d7">Manufacturing for Business Partners<span>05</span></div>
+  </div>
+  <div class="ftr"><div class="marks"><img src="a/lg-ga.svg"><span class="sep"></span><img src="a/lg-gamma.svg"></div><span class="fill"></span><span>General Aromatics — Company Profile</span><span class="pg"></span></div>
+</section>
+
+<!-- 06 HOTEL -->
+<section class="slide s-hotel paper" data-title="Hotel Amenities Solutions">
+  <div class="ph img reveal"><img src="a/fac-etro.jpg" style="object-position:64% 50%" alt=""></div>
+  <div class="hdr" style="left:1160px"><span class="code">06</span><span>03 — Hotel Amenities</span><span class="rule"></span></div>
+  <div class="txt">
+    <div class="eyebrow rise">Crafted for Hospitality, Designed for Luxury</div>
+    <h2 class="rise d2">Hotel Amenities <em>Solutions</em></h2>
+    <p class="body rise d3">We manufacture hotel amenity products designed to meet the needs of hotels, resorts, and hospitality businesses.</p>
+    <p class="body rise d4" style="margin-top:18px">Our solutions combine functionality, product presentation, and brand customization to support a consistent guest experience.</p>
+  </div>
+  <div class="range rise d5"><div class="label" style="margin-bottom:14px">Product Range</div>
+    <ul class="list"><li><span class="n">01</span>Shampoo</li><li><span class="n">02</span>Conditioner</li><li><span class="n">03</span>Shower Gel</li><li><span class="n">04</span>Body Lotion</li><li><span class="n">05</span>Hand Wash</li></ul></div>
+  <div class="ftr" style="left:1160px"><div class="marks"><img src="a/lg-ga.svg"><span class="sep"></span><img src="a/lg-gamma.svg"></div><span class="fill"></span><span class="pg"></span></div>
+</section>
+
+<!-- 07 PARTNERS -->
+<section class="slide s-partners" data-title="Our Hospitality Partners">
+  <div class="hdr"><span class="code">07</span><span>03 — Hotel Amenities</span><span class="rule"></span></div>
+  <h2 class="rise">Our Hospitality <em>Partners</em></h2>
+  <p class="lede rise d2">Hotels and amenity brands we work with.</p>
+  <div class="wall">
+    <div class="cell w2 fade d2"><span class="tag">Hotels</span><img src="a/lg-rixos.png" alt="Rixos Hotels"></div>
+    <div class="cell w2 fade d3"><img src="a/lg-meridien.png" alt="Le Méridien" style="max-width:70%"></div>
+    <div class="cell w2 fade d4"><img src="a/lg-kempinski-ink.svg" alt="Kempinski" style="max-width:56%"></div>
+    <div class="cell w3 fade d5"><span class="tag">Amenity Brands</span><img src="a/lg-etro.svg" alt="Etro" style="width:360px;max-width:none;max-height:none"></div>
+    <div class="cell w3 fade d6"><img src="a/lg-tbtc.png" alt="The Botanist &amp; The Chemist" style="height:210px;max-height:none"></div>
+  </div>
+  <div class="ftr"><div class="marks"><img src="a/lg-ga.svg"><span class="sep"></span><img src="a/lg-gamma.svg"></div><span class="fill"></span><span>General Aromatics — Company Profile</span><span class="pg"></span></div>
+</section>
+
+<!-- 08 EXPORT -->
+<section class="slide s-export" data-title="Essential Oils Export & Quality">
+  <div class="hdr"><span class="code">08</span><span>04 — Egyptian Essential Oils Export</span><span class="rule"></span></div>
+  <div class="txt">
+    <h2 class="rise">Essential Oils <em>Export &amp; Quality</em></h2>
+    <p class="body rise d2">We support international customers with the supply and export of Egyptian essential oils, with attention to product specifications, suitable packaging, and export documentation.</p>
+    <p class="body rise d3">Our objective is to facilitate clear communication and reliable coordination throughout the supply process.</p>
+  </div>
+  <div class="strip">
+    <div class="ph rise d3"><img src="a/ex-pallet.jpg"></div><div class="ph rise d4"><img src="a/ex-grey.jpg" style="object-position:50% 18%"></div><div class="ph rise d5"><img src="a/ex-teal.jpg" style="object-position:50% 40%"></div><div class="ph rise d6"><img src="a/ex-blue.jpg"></div>
+  </div>
+  <div class="docs">
+    <div class="label rise" style="margin-bottom:22px">Our Export Services</div>
+    <div class="doc rise d1"><span class="k alt">01</span>Product Samples and Commercial Orders</div>
+    <div class="doc rise d2"><span class="k alt">02</span>Export Packaging</div>
+    <div class="doc rise d3"><span class="k alt">03</span>Product Specification Documentation</div>
+    <div class="doc rise d4"><span class="k">COA</span>Certificate of Analysis</div>
+    <div class="doc rise d5"><span class="k">TDS</span>Technical Data Sheet</div>
+    <div class="doc rise d6"><span class="k">SDS</span>Safety Data Sheet (SDS / MSDS)</div>
+    <div class="doc rise d7"><span class="k alt">07</span>Shipment Documentation and Coordination</div>
+  </div>
+  <div class="ftr"><div class="marks"><img src="a/lg-ga.svg"><span class="sep"></span><img src="a/lg-gamma.svg"></div><span class="fill"></span><span>General Aromatics — Company Profile</span><span class="pg"></span></div>
+</section>
+
+<!-- 09 OILS -->
+<section class="slide s-oils" data-title="Our Essential Oils">
+  <div class="hdr"><span class="code">09</span><span>04 — Egyptian Essential Oils</span><span class="rule"></span></div>
+  <h2 class="rise">Our Essential <em>Oils</em></h2>
+  <p class="lede rise d2">Eight Egyptian essential oils, each with its own harvest season.</p>
+  <div class="grid" id="oilgrid"></div>
+  <div class="ftr"><div class="marks"><img src="a/lg-ga.svg"><span class="sep"></span><img src="a/lg-gamma.svg"></div><span class="fill"></span><span>General Aromatics — Company Profile</span><span class="pg"></span></div>
+</section>
+
+<!-- 10 CALENDAR -->
+<section class="slide s-cal dark" data-title="Harvest Calendar">
+  <div class="hdr"><span class="code">10</span><span>04 — Egyptian Essential Oils</span><span class="rule"></span></div>
+  <h2 class="rise">The Harvest <em>Calendar</em></h2>
+  <p class="lede rise d2">When each of our Egyptian essential oils is in season, month by month.</p>
+  <div class="cal" id="cal"></div>
+  <div class="ftr"><div class="marks"><img src="a/lg-ga.svg"><span class="sep"></span><img src="a/lg-gamma.svg"></div><span class="fill"></span><span>General Aromatics — Company Profile</span><span class="pg"></span></div>
+</section>
+
+<!-- 11 CLIENTS -->
+<section class="slide s-clients" data-title="Our Clients in Essential Oils">
+  <div class="hdr"><span class="code">11</span><span>04 — Egyptian Essential Oils</span><span class="rule"></span></div>
+  <h2 class="rise">Our Clients in <em>Essential Oils</em></h2>
+  <p class="lede rise d2">International fragrance houses we supply with Egyptian essential oils.</p>
+  <div class="logos">
+    <div class="c fade d2"><img src="a/cl-payan.jpg" alt="Payan Bertrand"><span class="tag">Payan Bertrand</span></div>
+    <div class="c fade d3"><img src="a/cl-essences.jpg" alt="Essences &amp; Parfums" style="mix-blend-mode:multiply"><span class="tag">Essences &amp; Parfums</span></div>
+  </div>
+  <div class="ftr"><div class="marks"><img src="a/lg-ga.svg"><span class="sep"></span><img src="a/lg-gamma.svg"></div><span class="fill"></span><span>General Aromatics — Company Profile</span><span class="pg"></span></div>
+</section>
+
+<!-- 12 GAMMA -->
+<section class="slide s-gamma dark" data-title="Gamma Flavors & Fragrances">
+  <svg class="rings" viewBox="-620 -620 1240 1240" aria-hidden="true"><g fill="none" stroke="#E2C597" stroke-width="1">
+    <circle r="600" opacity=".07"/><circle r="500" opacity=".1"/><circle r="400" opacity=".13"/>
+    <circle class="ring" r="420" style="transform-box:fill-box;transform-origin:center" opacity=".35"/><circle class="ring" r="420" style="transform-box:fill-box;transform-origin:center;animation-delay:3s" opacity=".35"/></g></svg>
+  <div class="hdr"><span class="code">12</span><span>Sister Company</span><span class="rule"></span></div>
+  <img class="mark rise" src="a/lg-gamma-white.svg" alt="Gamma Flavors &amp; Fragrances">
+  <div class="txt">
+    <div class="eyebrow rise">Going beyond creativity</div>
+    <h2 class="rise d2">Gamma Flavors <em>&amp; Fragrances</em></h2>
+    <p class="body rise d3">Gamma Flavors &amp; Fragrances focuses on the manufacturing of flavor and fragrance solutions for a range of industrial applications. The company serves business customers seeking ingredients tailored to their product categories and application requirements.</p>
+  </div>
+  <div class="label rise d4" style="position:absolute;left:960px;top:670px;color:rgba(245,241,232,.6)">Our Core Divisions</div>
+  <div class="div2 rise d4"><div><h3>Flavors</h3><p>Division 01</p></div><div><h3>Fragrances</h3><p>Division 02</p></div></div>
+  <div class="foot rise d5">Developing Solutions for Diverse Product Applications</div>
+  <div class="ftr" style="left:960px"><div class="marks"><img src="a/lg-ga.svg"><span class="sep"></span><img src="a/lg-gamma.svg"></div><span class="fill"></span><span class="pg"></span></div>
+</section>
+
+<!-- 13 FRAGRANCES -->
+<section class="slide s-div left paper" data-title="Fragrances Division">
+  <div class="ph img reveal"><img src="a/frag-lab.jpg" style="object-position:57% 50%"></div>
+  <div class="hdr" style="left:1020px"><span class="code">13</span><span>Gamma — Fragrances</span><span class="rule"></span></div>
+  <div class="txt">
+    <h2 class="rise">Fragrances <em>Division</em></h2>
+    <p class="body rise d2">Gamma manufactures fragrance solutions for a wide range of applications, serving industries that rely on high-quality fragrances to enhance their products.</p>
+    <p class="body rise d3">Our fragrances are designed for use in various formulations, meeting the diverse needs of manufacturers across different sectors.</p>
+  </div>
+  <div class="apps rise d4"><div class="label">Application Categories</div>
+    <div class="grid"><ul class="list"><li><span class="n">01</span>Detergents &amp; Cleaning Products</li><li><span class="n">02</span>Perfumes &amp; Fine Fragrances</li><li><span class="n">03</span>Personal Care Products</li></ul>
+    <ul class="list"><li><span class="n">04</span>Cosmetics</li><li><span class="n">05</span>Home Care &amp; Air Fresheners</li><li><span class="n">06</span>Other Industrial Applications</li></ul></div></div>
+  <div class="ftr" style="left:1020px"><div class="marks"><img src="a/lg-ga.svg"><span class="sep"></span><img src="a/lg-gamma.svg"></div><span class="fill"></span><span class="pg"></span></div>
+</section>
+
+<!-- 14 FLAVORS -->
+<section class="slide s-div right paper" data-title="Flavors Division">
+  <div class="ph img reveal"><img src="a/flav-lab.jpg" style="object-position:45% 50%"></div>
+  <div class="hdr" style="right:1020px"><span class="code">14</span><span>Gamma — Flavors</span><span class="rule"></span></div>
+  <div class="txt">
+    <h2 class="rise">Flavors <em>Division</em></h2>
+    <p class="body rise d2">Gamma manufactures flavor solutions tailored to customer requirements, enhancing the sensory appeal of different products.</p>
+  </div>
+  <div class="apps rise d3" style="top:560px"><div class="label">Our Focus</div>
+    <ul class="list" style="margin-top:18px"><li><span class="n">01</span>Diverse Flavor Profiles</li><li><span class="n">02</span>Customized Solutions</li><li><span class="n">03</span>Quality &amp; Consistency</li></ul></div>
+  <div class="ftr" style="right:1020px"><div class="marks"><img src="a/lg-ga.svg"><span class="sep"></span><img src="a/lg-gamma.svg"></div><span class="fill"></span><span class="pg"></span></div>
+</section>
+
+<!-- 15 R&D -->
+<section class="slide s-rd" data-title="Research, Development & Quality">
+  <div class="hdr"><span class="code">15</span><span>Research, Development &amp; Quality</span><span class="rule" style="max-width:300px"></span></div>
+  <h2 class="rise">Research, Development<br><em>&amp; Quality</em></h2>
+  <p class="lede rise d2">Our chemists and quality team use advanced analytical tools to evaluate product specifications and maintain quality standards.</p>
+  <div class="cols rise d3">
+    <div><h3>Research &amp; Development</h3><ul class="list"><li>Product Analysis</li><li>Technical Evaluation</li><li>Continuous Improvement</li></ul></div>
+    <div><h3>Quality Control</h3><ul class="list"><li>GC-MS Analysis</li><li>Digital Refractometer</li><li>Specific Gravity Testing</li></ul></div>
+  </div>
+  <div class="mosaic">
+    <div class="ph tall rise d2"><img src="a/rd-vials.jpg"></div>
+    <div class="ph rise d3"><img src="a/rd-computer.jpg" style="object-position:70% 50%"></div>
+    <div class="ph rise d4"><img src="a/rd-scale.jpg"></div>
+    <div class="ph rise d5"><img src="a/rd-lab.jpg"></div>
+    <div class="ph rise d6"><img src="a/rd-meter.jpg"></div>
+  </div>
+  <div class="ftr"><div class="marks"><img src="a/lg-ga.svg"><span class="sep"></span><img src="a/lg-gamma.svg"></div><span class="fill"></span><span>General Aromatics — Company Profile</span><span class="pg"></span></div>
+</section>
+
+<!-- 16 MANUFACTURING -->
+<section class="slide s-mf" data-title="Manufacturing Capabilities">
+  <div class="hdr"><span class="code">16</span><span>Manufacturing Capabilities</span><span class="rule"></span></div>
+  <h2 class="rise">Manufacturing <em>Capabilities</em></h2>
+  <p class="lede rise d2">Our manufacturing capabilities cover a diverse range of products, combining expertise, quality control, and customer-focused solutions.</p>
+  <div class="film">
+    <div class="ph rise d2"><img src="a/mf-tanks.jpg"></div>
+    <div class="ph rise d3"><img src="a/mf-shelves.jpg"></div>
+    <div class="ph rise d4"><img src="a/mf-store.jpg"></div>
+    <div class="ph rise d5"><img src="a/mf-pour.jpg"></div>
+    <div class="ph rise d6"><img src="a/mf-scoop.jpg"></div>
+  </div>
+  <div class="ftr"><div class="marks"><img src="a/lg-ga.svg"><span class="sep"></span><img src="a/lg-gamma.svg"></div><span class="fill"></span><span>General Aromatics — Company Profile</span><span class="pg"></span></div>
+</section>
+
+<!-- 17 CERTIFICATIONS -->
+<section class="slide s-cert" data-title="Our Certifications & Accreditation">
+  <div class="hdr"><span class="code">17</span><span>Certifications &amp; Accreditation</span><span class="rule"></span></div>
+  <h2 class="rise">Our Certifications <em>&amp; Accreditation</em></h2>
+  <p class="lede rise d2">We are committed to maintaining the highest international standards.</p>
+  <div class="seals">
+    <div class="seal rise d2"><span class="no">01</span><div class="badge"><img src="a/cert-gmp.png"></div><h3>Good Manufacturing Practice (GMP)</h3></div>
+    <div class="seal rise d3"><span class="no">02</span><div class="badge"><img src="a/cert-iso.png"></div><h3>ISO 9001:2015 Quality Certification</h3></div>
+    <div class="seal rise d4"><span class="no">03</span><div class="badge"><img src="a/cert-ifeat.svg" style="height:96px;max-height:96px"></div><h3>Accredited by IFEAT</h3><p>International Federation of Essential Oils and Aroma Trades. Our IFEAT accreditation has enabled us to export essential oils to the European market with confidence and compliance.</p></div>
+  </div>
+  <div class="ftr"><div class="marks"><img src="a/lg-ga.svg"><span class="sep"></span><img src="a/lg-gamma.svg"></div><span class="fill"></span><span>General Aromatics — Company Profile</span><span class="pg"></span></div>
+</section>
+
+<!-- 18 THANK YOU -->
+<section class="slide s-end dark" data-title="Thank you">
+  <svg class="rings" viewBox="-680 -680 1360 1360" aria-hidden="true"><g fill="none" stroke="#E2C597" stroke-width="1.1">
+    <circle r="660" opacity=".06"/><circle r="560" opacity=".08"/><circle r="460" opacity=".11"/><circle r="360" opacity=".14"/><circle r="260" opacity=".19"/><circle r="170" opacity=".26"/>
+    <circle class="ring" r="440" style="transform-box:fill-box;transform-origin:center" opacity=".4"/><circle class="ring" r="440" style="transform-box:fill-box;transform-origin:center;animation-delay:3s" opacity=".4"/></g>
+    <path class="float" d="M0,-58 C0,-58 40,-6 40,22 A40,40 0 0 1 -40,22 C-40,-6 0,-58 0,-58Z" fill="#E2C597"/></svg>
+  <h2 class="rise">Thank <em>you</em></h2>
+  <div class="info rise d2">
+    <div><div class="label" style="color:rgba(245,241,232,.6)">Address</div><p>95 Extension of the Third Industrial Zone, 6th of October City, Giza, P.O. Box 12451, Egypt</p></div>
+    <div><div class="label" style="color:rgba(245,241,232,.6)">Website</div><p>www.generalaromatic.com</p></div>
+    <div><div class="label" style="color:rgba(245,241,232,.6)">E-mail</div><p>info@generalaromatic.com</p></div>
+  </div>
+  <div class="logos rise d4"><img src="a/lg-gamma-white.svg" style="height:96px"><img src="a/lg-ga-white.svg" style="height:104px"></div>
+</section>
+
+</div>
+
+<script>
+const OILS=[
+ ["Jasmine Absolute Oil Egypt","Jasmine grandiflorum","June – September",[6,9],"oil-jasmine"],
+ ["Basil Linalool Oil Egypt","Ocimum basilicum","July – October",[7,10],"oil-basil"],
+ ["Geranium Oil Egypt","Pelargonium graveolens","April – November",[4,11],"oil-geranium","40% 24%"],
+ ["Chamomile Blue Oil Egypt","Matricaria chamomilla","February – March",[2,3],"oil-chamomile"],
+ ["Neroli Oil Egypt","Citrus aurantium","June – July",[6,7],"oil-neroli","50% 38%"],
+ ["Caraway Oil Egypt","Carvi aetheroleum","March – April",[3,4],"oil-caraway"],
+ ["Orange Oil Egypt","Citrus aurantium","March – May",[3,5],"oil-orange","45% 40%"],
+ ["Marjoram Oil Egypt","Origanum majorana","December – February",[12,2],"oil-marjoram"]];
+const g=document.getElementById('oilgrid');
+OILS.forEach((o,i)=>{g.insertAdjacentHTML('beforeend',`<div class="oil rise d${i+1}"><div class="ph" data-n="${String(i+1).padStart(2,'0')}"><img src="a/${o[4]}.jpg" alt="" style="object-position:${o[5]||'50% 50%'}"></div><h3>${o[0]}</h3><div class="lat">${o[1]}</div><div class="mo">${o[2]}</div></div>`)});
+const c=document.getElementById('cal');
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+c.insertAdjacentHTML('beforeend','<div class="months"><span></span>'+M.map(m=>`<span>${m.toUpperCase()}</span>`).join('')+'</div>');
+OILS.forEach((o,i)=>{const [a,b]=o[3];let bars='';
+ const seg=(s,e)=>`<div class="bar grow d${i+1}" style="left:calc(${(s-1)/12*100}% + 6px);width:calc(${(e-s+1)/12*100}% - 12px)"></div>`;
+ if(a<=b) bars=seg(a,b); else bars=seg(a,12)+seg(1,b);
+ c.insertAdjacentHTML('beforeend',`<div class="row rise d${i+1}"><div class="nm">${o[0].replace(' Egypt','')}<i>${o[1]} · ${o[2]}</i></div><div class="track">${'<b></b>'.repeat(12)}${bars}</div></div>`)});
+const slides=[...document.querySelectorAll('.slide')];
+document.querySelectorAll('.dark .ftr .marks img').forEach(i=>{i.src=i.getAttribute('src').replace('lg-ga.svg','lg-ga-white.svg').replace('lg-gamma.svg','lg-gamma-white.svg')});
+slides.forEach((s,i)=>s.querySelectorAll('.pg').forEach(p=>p.textContent=String(i+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')));
+const st=document.createElement('style');st.textContent='@keyframes growY{from{transform:scaleY(0)}to{transform:scaleY(1)}}';document.head.appendChild(st);
+
+if(location.search.includes('print')){document.body.classList.add('print');slides.forEach(s=>s.classList.add('on'))}
+else{
+ document.body.classList.add('anim');
+ const deck=document.getElementById('deck');const v=document.createElement('div');v.className='viewer';const stg=document.createElement('div');stg.className='stage';
+ slides.forEach(s=>stg.appendChild(s));v.appendChild(stg);deck.replaceWith(v);
+ const nav=document.createElement('div');nav.className='nav';document.body.appendChild(nav);
+ slides.forEach((s,i)=>{const b=document.createElement('button');b.title=s.dataset.title;b.onclick=()=>go(i);nav.appendChild(b)});
+ const L=document.createElement('button');L.className='arrow';L.style.left='10px';L.textContent='‹';L.onclick=()=>go(cur-1);
+ const R=document.createElement('button');R.className='arrow';R.style.right='10px';R.textContent='›';R.onclick=()=>go(cur+1);document.body.append(L,R);
+ let cur=0;
+ function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('on');cur=i;
+  const s=slides[cur];s.classList.remove('on');void s.offsetWidth;s.classList.add('on');
+  [...nav.children].forEach((b,j)=>b.classList.toggle('on',j===cur));try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
+ function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stg.style.transform=`translate(-50%,-50%) scale(${k})`}
+ addEventListener('resize',fit);fit();
+ addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key))go(cur+1);if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1)});
+ let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+ stg.addEventListener('click',e=>{if(e.target.closest('a,button'))return;go(cur+(e.clientX>innerWidth/2?1:-1))});
+ go(parseInt(location.hash.slice(1)||'1')-1);
+}
+</script>
+</body>
+</html>
